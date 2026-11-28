@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Tuxedo Music Player
+Comment=Play music from Navidrome and local folders
+Exec=tux-music-player
+Icon=tux-music-player
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupNotify=true
+StartupWMClass=tux-music-player
