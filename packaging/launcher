@@ -1,7 +1,8 @@
 #!/usr/bin/python3
 import sys
+from pathlib import Path
 
-sys.path.insert(0, "/usr/lib/tux-music-player")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib" / "tux-music-player"))
 from main import main
 
 raise SystemExit(main())

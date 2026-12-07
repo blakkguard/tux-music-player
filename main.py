@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Artist-first PyQt music player for Navidrome and Subsonic servers."""
+import os
 import sys
 from pathlib import Path
 
-from PyQt6.QtCore import Qt, QSettings, QTimer
+from PyQt6.QtCore import QItemSelectionModel, Qt, QSettings, QTimer
 from PyQt6.QtGui import QIcon, QPixmap
 from PyQt6.QtWidgets import (QApplication, QDialog, QDialogButtonBox, QFormLayout,
     QAbstractItemView, QCheckBox, QComboBox, QFrame, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
@@ -591,6 +592,7 @@ class MusicWindow(QMainWindow):
         if not playing and not self.player.url:
             self.progress_slider.setRange(0, 0)
             self.time_label.setText("0:00/0:00")
+            self.select_playing_track()
 
     @staticmethod
     def format_time(seconds):
@@ -1229,6 +1231,7 @@ class MusicWindow(QMainWindow):
             self.now_art.setText("♫")
         source = song["path"] if song.get("isLocal") else self.client.stream_url(song["id"])
         self.player.play(source, duration)
+        self.select_playing_track()
 
     def toggle_playback(self):
         if not self.player.process or self.player.process.poll() is not None:
@@ -1301,6 +1304,19 @@ class MusicWindow(QMainWindow):
                 item = QTableWidgetItem(value)
                 item.setData(Qt.ItemDataRole.UserRole, song)
                 self.song_table.setItem(row, col, item)
+        if self.player.process is not None:
+            self.select_playing_track()
+
+    def select_playing_track(self):
+        active_song = self.current_song if self.player.process is not None else None
+        song_id = active_song.get("id") if active_song else None
+        if song_id:
+            for row, song in enumerate(self.songs):
+                if song.get("id") == song_id:
+                    flags = QItemSelectionModel.SelectionFlag
+                    self.song_table.setCurrentCell(row, 0, flags.ClearAndSelect | flags.Rows)
+                    return
+        self.song_table.selectionModel().clear()
 
     def request_cover(self, cover_id):
         self.client.get_cover_art(
@@ -1338,7 +1354,8 @@ def main():
     app = QApplication(sys.argv)
     app.setApplicationName(SETTINGS_APPLICATION)
     app.setApplicationDisplayName("Tuxedo Music Player")
-    app.setDesktopFileName("tux-music-player")
+    desktop_file = os.environ.get("FLATPAK_ID", "tux-music-player")
+    app.setDesktopFileName(desktop_file)
     app.setOrganizationName(SETTINGS_ORGANIZATION)
     icon_paths = (
         Path("/usr/share/icons/hicolor/scalable/apps/tux-music-player.svg"),
@@ -1347,6 +1364,8 @@ def main():
     icon_path = next((path for path in icon_paths if path.is_file()), None)
     if icon_path:
         app.setWindowIcon(QIcon(str(icon_path)))
+    else:
+        app.setWindowIcon(QIcon.fromTheme(desktop_file))
     breeze_style = next(
         (key for key in QStyleFactory.keys() if key.casefold() == "breeze"),
         None,

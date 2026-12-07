@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.blakkguard.TuxMusicPlayer</id>
+  <name>Tuxedo Music Player</name>
+  <summary>Play music from Navidrome and local folders</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <developer id="io.github.blakkguard">
+    <name>Blakkguard</name>
+  </developer>
+  <description>
+    <p>Browse albums and tracks by artist, play Navidrome and Subsonic libraries alongside local music, and save playlists to a Navidrome server.</p>
+  </description>
+  <launchable type="desktop-id">io.github.blakkguard.TuxMusicPlayer.desktop</launchable>
+  <url type="homepage">https://github.com/blakkguard/tux-music-player</url>
+  <url type="bugtracker">https://github.com/blakkguard/tux-music-player/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.1.6" date="2026-12-07">
+      <description><p>The Songs table now highlights the track that is playing as playback advances.</p></description>
+    </release>
+  </releases>
+</component>

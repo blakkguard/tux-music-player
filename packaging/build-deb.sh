@@ -17,6 +17,7 @@ mkdir -p "$PACKAGE_ROOT/DEBIAN" \
 install -m 0644 "$APP_DIR/packaging/debian/control" "$PACKAGE_ROOT/DEBIAN/control"
 install -m 0644 "$APP_DIR"/*.py "$PACKAGE_ROOT/usr/lib/tux-music-player/"
 install -m 0644 "$APP_DIR/README.md" "$PACKAGE_ROOT/usr/share/doc/tux-music-player/README.md"
+install -m 0644 "$APP_DIR/LICENSE" "$PACKAGE_ROOT/usr/share/doc/tux-music-player/copyright"
 install -m 0755 "$APP_DIR/packaging/launcher" "$PACKAGE_ROOT/usr/bin/tux-music-player"
 install -m 0644 "$APP_DIR/packaging/tux-music-player.desktop" \
     "$PACKAGE_ROOT/usr/share/applications/tux-music-player.desktop"
@@ -24,6 +25,8 @@ install -m 0644 "$APP_DIR/packaging/tux-music-player.svg" \
     "$PACKAGE_ROOT/usr/share/icons/hicolor/scalable/apps/tux-music-player.svg"
 
 mkdir -p "$OUTPUT_DIR"
+VERSION=$(sed -n 's/^Version: //p' "$PACKAGE_ROOT/DEBIAN/control")
+OUTPUT_FILE="$OUTPUT_DIR/tux-music-player_${VERSION}_all.deb"
 dpkg-deb --build --root-owner-group "$PACKAGE_ROOT" \
-    "$OUTPUT_DIR/tux-music-player_1.1.5-1_all.deb"
-printf 'Built %s\n' "$OUTPUT_DIR/tux-music-player_1.1.5-1_all.deb"
+    "$OUTPUT_FILE"
+printf 'Built %s\n' "$OUTPUT_FILE"

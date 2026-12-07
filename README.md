@@ -6,7 +6,11 @@ A Qt 6 desktop music player for Navidrome and other Subsonic-compatible servers.
 
 Local audio files from `~/Music` are scanned on startup and shown alongside server artists. Use **Settings → Local music folders…** to add or remove folders.
 
-## Requirements
+## Download
+
+Get the Debian/Ubuntu package, Fedora RPM, x86-64 Flatpak, or source archive from the [latest GitHub release](https://github.com/blakkguard/tux-music-player/releases/latest).
+
+## Run from source
 
 - Python 3
 - PyQt 6
@@ -46,16 +50,14 @@ When a saved password is available in the system keyring, the app connects to Na
 - Tracks stay in album order. There are no global album or track sort modes.
 - Use the player bar to pause, skip, seek, or star the current track.
 
-## Debian package
+## Build packages
 
-Build the installable package with:
+Build the package you need from the repository root.
 
 ```sh
 sh packaging/build-deb.sh
+sh packaging/build-rpm.sh
+sh packaging/build-flatpak.sh
 ```
 
-The package is written to `dist/tux-music-player_1.1.5-1_all.deb`. Install it with:
-
-```sh
-sudo apt install ./dist/tux-music-player_1.1.5-1_all.deb
-```
+Builds go in `dist/`. The Debian build uses `dpkg-deb`. The Fedora RPM build uses `rpmbuild`. The Flatpak build uses Python with pip, Flatpak, and the x86-64 KDE Platform 6.11 runtime from Flathub.
