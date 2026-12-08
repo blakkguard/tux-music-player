@@ -13,6 +13,7 @@ class FFplayController(QObject):
     playback_state_changed = pyqtSignal(bool)
     playback_error = pyqtSignal(str)
     position_changed = pyqtSignal(int)
+    seeked = pyqtSignal(int)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -96,6 +97,7 @@ class FFplayController(QObject):
         self._start_process()
         if was_paused and self.process:
             self.toggle()
+        self.seeked.emit(self.position)
 
     def toggle(self):
         if not self.process or self.process.poll() is not None:
@@ -120,14 +122,18 @@ class FFplayController(QObject):
     def _stop_process(self):
         self.timer.stop()
         process = self.process
+        was_paused = self.paused
         self.process = None
         self.paused = False
         if process and process.poll() is None:
             process.terminate()
+            if was_paused:
+                process.send_signal(signal.SIGCONT)
             try:
                 process.wait(timeout=1)
             except subprocess.TimeoutExpired:
                 process.kill()
+                process.wait()
 
     def _tick(self):
         if self.process is None:

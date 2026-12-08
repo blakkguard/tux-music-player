@@ -25,7 +25,7 @@ mkdir -p "$FILES/share/applications"
 sed "s/^Icon=.*/Icon=$APP_ID/; s/^StartupWMClass=.*/StartupWMClass=$APP_ID/" \
     "$APP_DIR/packaging/tux-music-player.desktop" > "$FILES/share/applications/$APP_ID.desktop"
 
-# The KDE runtime supplies Qt and FFmpeg. Install only the Python bindings and keyring.
+# The KDE runtime supplies Qt and FFmpeg. Install the Python dependencies.
 python3 -m pip install --disable-pip-version-check --no-deps --only-binary=:all: \
     --require-hashes --implementation cp --python-version 3.13 --abi cp313 \
     --platform manylinux_2_34_x86_64 --platform manylinux2014_x86_64 --platform manylinux1_x86_64 \
@@ -36,6 +36,7 @@ flatpak build-finish --command=tux-music-player \
     --share=network --share=ipc --socket=wayland --socket=fallback-x11 \
     --socket=pulseaudio --device=dri --filesystem=xdg-music:ro \
     --talk-name=org.freedesktop.secrets \
+    --own-name="org.mpris.MediaPlayer2.$APP_ID" \
     --env=QT_PLUGIN_PATH=/usr/lib/plugins \
     --env=PYTHONPATH=/app/lib/python3.13/site-packages "$BUILD_DIR/app"
 flatpak build-export --arch="$ARCH" "$BUILD_DIR/repo" "$BUILD_DIR/app" stable

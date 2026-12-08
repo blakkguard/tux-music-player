@@ -1,4 +1,4 @@
-This app was curated with Codex under the direction of Blakkguard.
+This app was created with Codex under the direction of Blakkguard.
 
 # Tuxedo Music Player
 
@@ -14,12 +14,13 @@ Get the Debian/Ubuntu package, Fedora RPM, x86-64 Flatpak, or source archive fro
 
 - Python 3
 - PyQt 6
+- dbus-next for desktop media controls
 - FFmpeg (`ffplay`) for audio playback
 
 On Debian or Ubuntu, install the dependencies with:
 
 ```sh
-sudo apt install python3-pyqt6 python3-keyring ffmpeg
+sudo apt install python3-pyqt6 python3-keyring python3-dbus-next ffmpeg
 ```
 
 ## Launch
@@ -49,6 +50,10 @@ When a saved password is available in the system keyring, the app connects to Na
 - Local tracks can be added to the editor and played. The editor can only be saved as a Navidrome playlist when all its songs are on the server.
 - Tracks stay in album order. There are no global album or track sort modes.
 - Use the player bar to pause, skip, seek, or star the current track.
+- Use **Go to Now Playing** to jump to the current song’s album.
+- Use **Lyrics** to open a panel beside the playlist. When it’s open, the player looks up the current song on [LRCLIB](https://lrclib.net/) and follows timed lyrics when available.
+- Use the KDE Plasma taskbar or Media Player widget to control playback while the player is open.
+- The player restores your browsing selection, artist filter, window layout, and playlist draft when reopened.
 
 ## Build packages
 

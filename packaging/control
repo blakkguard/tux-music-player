@@ -1,9 +1,9 @@
 Package: tux-music-player
-Version: 1.1.6-1
+Version: 1.1.10-1
 Section: sound
 Priority: optional
 Architecture: all
-Depends: python3, python3-pyqt6, python3-keyring, ffmpeg
+Depends: python3, python3-pyqt6, python3-keyring, python3-dbus-next, ffmpeg
 Maintainer: Blakkguard
 Description: Navidrome desktop music player
  Artist-first PyQt 6 client for browsing a Navidrome library, playing albums and

@@ -8,6 +8,7 @@ BuildArch:      noarch
 Requires:       python3
 Requires:       python3-pyqt6
 Requires:       python3-keyring
+Requires:       python3-dbus-next
 Requires:       /usr/bin/ffplay
 Requires:       /usr/bin/ffprobe
 
