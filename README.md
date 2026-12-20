@@ -8,7 +8,7 @@ Local audio files from `~/Music` are scanned on startup and shown alongside serv
 
 ## Download
 
-Get the Debian/Ubuntu package, Fedora RPM, x86-64 Flatpak, or source archive from the [latest GitHub release](https://github.com/blakkguard/tux-music-player/releases/latest).
+Download the x86-64 Flatpak bundle or a native `.deb` or `.rpm` package from the [latest GitHub release](https://github.com/blakkguard/tux-music-player/releases/latest). Use your package manager for a compatible native package, or follow the source instructions below.
 
 ## Run from source
 
@@ -16,12 +16,9 @@ Get the Debian/Ubuntu package, Fedora RPM, x86-64 Flatpak, or source archive fro
 - PyQt 6
 - dbus-next for desktop media controls
 - FFmpeg (`ffplay`) for audio playback
+- Python `keyring` and a desktop keyring backend for saving passwords (optional)
 
-On Debian or Ubuntu, install the dependencies with:
-
-```sh
-sudo apt install python3-pyqt6 python3-keyring python3-dbus-next ffmpeg
-```
+Install the dependencies for your system and make sure `ffplay` is on `PATH`. Some FFmpeg builds distribute `ffplay` separately.
 
 ## Launch
 
@@ -65,4 +62,4 @@ sh packaging/build-rpm.sh
 sh packaging/build-flatpak.sh
 ```
 
-Builds go in `dist/`. The Debian build uses `dpkg-deb`. The Fedora RPM build uses `rpmbuild`. The Flatpak build uses Python with pip, Flatpak, and the x86-64 KDE Platform 6.11 runtime from Flathub.
+Builds go in `dist/`. The `.deb` build uses `dpkg-deb`, and the RPM build uses `rpmbuild`. The Flatpak build uses Python with pip, Flatpak, and the x86-64 KDE Platform 6.11 runtime from Flathub.
